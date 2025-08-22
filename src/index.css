@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+ 
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+ 
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+ 
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+ 
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 0 0% 62.8%;
+ 
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 0 0% 98%;
+ 
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-dark text-brand-light font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body.custom-cursor {
+    cursor: none;
+  }
+}
+
+.glassmorphism {
+  background: rgba(34, 34, 34, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(248, 248, 248, 0.1);
+}
+
+.magnetic-button {
+  transition: transform 0.3s cubic-bezier(0.3, 1, 0.7, 1);
+}
+
+.text-shadow {
+  text-shadow: 0 2px 15px rgba(215, 0, 0, 0.6);
+}
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+}
+
+#root {
+  background-color: transparent;
+}
+
+@keyframes underline-feutre-loop {
+  0% { width: 0; opacity: 0.2; }
+  40% { width: 100%; opacity: 0.7; }
+  60% { width: 100%; opacity: 0.7; }
+  100% { width: 0; opacity: 0.2; }
+}
+.underline-feutre {
+  position: relative;
+  display: inline-block;
+}
+.underline-feutre::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 0.18em;
+  background: linear-gradient(90deg, #d70000 60%, #ff3b3b 100%);
+  border-radius: 0.12em 0.14em 0.12em 0.14em;
+  opacity: 0.88;
+  z-index: 2;
+  transform: rotate(-2deg) skewX(-12deg);
+  width: 0;
+  animation: underline-feutre-loop 2.2s cubic-bezier(.7,0,.3,1) 0.2s infinite;
+}
+
+.oval-anim {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.oval-anim::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  height: 1.7em;
+  border: 2.5px solid #d70000;
+  border-radius: 1em 2em 1em 2em / 1.2em 2em 1.2em 2em;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: -1;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: oval-pulse 2.8s cubic-bezier(.7,0,.3,1) infinite;
+}
+@keyframes oval-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+}
+
+@keyframes oval-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oval-draw-loop {
+  0% { stroke-dashoffset: 220; opacity: 0.7; }
+  20% { stroke-dashoffset: 0; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 220; opacity: 0.7; }
+}
+
+.shine-random {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.shine-random::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -30%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.18) 40%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.18) 60%, transparent 100%);
+  filter: blur(1.5px);
+  pointer-events: none;
+  z-index: 2;
+  animation: shine-random-move 2.8s cubic-bezier(.7,0,.3,1) infinite;
+}
+@keyframes shine-random-move {
+  0%   { left: -30%; opacity: 0.2; }
+  10%  { left: 10%; opacity: 0.5; }
+  22%  { left: 30%; opacity: 0.7; }
+  35%  { left: 60%; opacity: 0.4; }
+  50%  { left: 100%; opacity: 0.7; }
+  60%  { left: 60%; opacity: 0.3; }
+  75%  { left: 30%; opacity: 0.5; }
+  88%  { left: 10%; opacity: 0.3; }
+  100% { left: -30%; opacity: 0.2; }
+}
+
+.lens-zoom {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 60%, transparent 100%);
+  box-shadow: 0 0 32px 8px rgba(215,0,0,0.13), 0 0 0 2px rgba(215,0,0,0.18) inset;
+  mix-blend-mode: lighten;
+  z-index: 10;
+  animation: lens-zoom-move 0.5s cubic-bezier(.7,0,.3,1);
+}
+@keyframes lens-zoom-move {
+  from { transform: scale(0.7); opacity: 0.2; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Badge panier */
+.cart-badge {
+  position: absolute;
+  top: -0.7em;
+  right: -0.7em;
+  background: #ff3b3b;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.15em 0.6em;
+  font-size: 0.85em;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  z-index: 10;
+  transition: background 0.2s;
+  pointer-events: none;
+}
+.cart-badge-desktop {
+  top: -0.9em;
+  right: -1.2em;
+  font-size: 1em;
+}
+.cart-badge-transparent {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1.5px solid #fff;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* Animation bounce */
+.cart-badge-anim {
+  animation: cart-badge-bounce 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes cart-badge-bounce {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.3); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.15); }
+  80% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+/* Animation bouton panier (déjà existante ?) */
+.cart-bounce {
+  animation: cart-bounce 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes cart-bounce {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.1); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.05); }
+  80% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+/* Scrollbar moderne et discrète pour la section produits */
+.products-carousel::-webkit-scrollbar {
+  height: 7px;
+  background: transparent;
+}
+.products-carousel::-webkit-scrollbar-thumb {
+  background: rgba(215,0,0,0.18);
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.products-carousel:hover::-webkit-scrollbar-thumb {
+  background: rgba(215,0,0,0.38);
+}
+.products-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.products-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215,0,0,0.18) transparent;
+}
+.products-carousel:hover {
+  scrollbar-color: rgba(215,0,0,0.38) transparent;
+}
