@@ -70,6 +70,25 @@ const Header = () => {
               {item.name}
             </button>
           ))}
+          {/* Bouton de retour vers Accessoires Phares si on est sur une page produit */}
+          {location.pathname.startsWith('/produit/') && (
+            <button
+              onClick={() => {
+                navigate('/');
+                setTimeout(() => {
+                  const productsSection = document.getElementById('products');
+                  if (productsSection) {
+                    productsSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 350);
+                setMobileMenuOpen(false);
+              }}
+              className="text-brand-accent hover:text-red-400 transition-colors duration-300 font-semibold bg-transparent border-none outline-none cursor-pointer flex items-center gap-2"
+              style={{ background: 'none' }}
+            >
+              🎯 Accessoires Phares
+            </button>
+          )}
         </div>
         <div className="flex items-center space-x-2">
           <button 

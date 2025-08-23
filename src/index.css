@@ -47,9 +47,28 @@
     @apply bg-brand-dark text-brand-light font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Fallback pour éviter les pages noires */
+    background-color: #0a0a0a;
+    background-image: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
   }
   body.custom-cursor {
     cursor: none;
+  }
+}
+
+/* Fallback pour mobile - éviter les pages noires */
+@media (max-width: 768px) {
+  body {
+    background-color: #1a1a1a !important;
+    background-image: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%) !important;
+  }
+  
+  #root {
+    background-color: #1a1a1a !important;
+  }
+  
+  .bg-black {
+    background-color: #1a1a1a !important;
   }
 }
 

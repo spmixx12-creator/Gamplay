@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
@@ -22,11 +23,32 @@ import Contact from '@/pages/Contact';
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 4000);
-    return () => clearTimeout(timer);
+    
+    // Détecter si c'est mobile
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', checkMobile);
+    };
   }, []);
+
+  // Effet pour rediriger en haut de la page lors des changements de route
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }, [location.pathname]);
 
   return (
     <>
@@ -34,7 +56,7 @@ function App() {
         <title>GAMPLAY | Équipe-toi. Joue. Domine.</title>
         <meta name="description" content="Le site e-commerce one-page pour les accessoires gaming mobile. Gantelets, gâchettes, et plus pour améliorer votre skill." />
       </Helmet>
-      <CustomCursor />
+      {!isMobile && <CustomCursor />}
       <ScrollProgressBar />
       <AnimatePresence>
         {loading && <Loader />}

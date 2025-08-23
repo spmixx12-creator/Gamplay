@@ -9,6 +9,7 @@ const CustomCursor = () => {
     const mouseMove = e => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
+    
     window.addEventListener("mousemove", mouseMove);
     document.body.classList.add('custom-cursor');
 
@@ -16,6 +17,21 @@ const CustomCursor = () => {
       window.removeEventListener("mousemove", mouseMove);
       document.body.classList.remove('custom-cursor');
     };
+  }, []);
+
+  useEffect(() => {
+    const handleMouseOver = (e) => {
+      if (e.target.closest('a, button')) {
+        setCursorVariant("link");
+      } else if (e.target.closest('h1, h2, h3, p, span')) {
+        setCursorVariant("text");
+      } else {
+        setCursorVariant("default");
+      }
+    };
+
+    document.addEventListener('mouseover', handleMouseOver);
+    return () => document.removeEventListener('mouseover', handleMouseOver);
   }, []);
 
   const variants = {
@@ -45,21 +61,6 @@ const CustomCursor = () => {
       border: "2px solid #f8f8f8"
     }
   };
-
-  useEffect(() => {
-    const handleMouseOver = (e) => {
-      if (e.target.closest('a, button')) {
-        setCursorVariant("link");
-      } else if (e.target.closest('h1, h2, h3, p, span')) {
-        setCursorVariant("text");
-      } else {
-        setCursorVariant("default");
-      }
-    };
-
-    document.addEventListener('mouseover', handleMouseOver);
-    return () => document.removeEventListener('mouseover', handleMouseOver);
-  }, []);
 
   return (
     <motion.div

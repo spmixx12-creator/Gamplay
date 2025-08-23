@@ -9,6 +9,16 @@ const particles = Array.from({ length: 12 });
 const Hero = () => {
   const heroRef = useRef(null);
   const [parallax, setParallax] = React.useState({ x: 0, y: 0 });
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const handleExploreClick = () => {
     const productsSection = document.getElementById('products');
@@ -17,8 +27,9 @@ const Hero = () => {
     }
   };
 
-  // Parallax handler
+  // Parallax handler - réduit sur mobile
   const handleMouseMove = (e) => {
+    if (isMobile) return;
     const rect = heroRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 à 1
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -67,11 +78,19 @@ const Hero = () => {
     <section
       id="hero"
       ref={heroRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      onMouseMove={!isMobile ? handleMouseMove : undefined}
+      onMouseLeave={!isMobile ? () => setParallax({ x: 0, y: 0 }) : undefined}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black select-none"
-      style={{ perspective: 1200 }}
+      style={{ 
+        perspective: isMobile ? 'none' : 1200,
+        backgroundColor: isMobile ? '#0a0a0a' : 'transparent'
+      }}
     >
+      {/* Test de couleur de fond pour mobile */}
+      {isMobile && (
+        <div className="absolute inset-0 bg-gradient-to-br from-red-800 via-gray-800 to-black z-0" />
+      )}
+
       {/* Image de fond avec zoom parallax et overlay */}
       <HeroBgParallax />
 
@@ -132,15 +151,15 @@ const Hero = () => {
         />
       ))}
 
-      <div className="relative z-30 text-center px-4 flex flex-col items-center justify-center min-h-[60vh]">
+      <div className="relative z-30 text-center px-4 flex flex-col items-center justify-center min-h-[50vh] md:min-h-[60vh]">
         <motion.div
           custom={1}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
           style={{
-            x: parallax.x * 10,
-            y: parallax.y * 10,
+            x: isMobile ? 0 : parallax.x * 10,
+            y: isMobile ? 0 : parallax.y * 10,
             willChange: 'transform',
           }}
           className="mb-2"
@@ -155,8 +174,8 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
           style={{
-            x: parallax.x * 16,
-            y: parallax.y * 16,
+            x: isMobile ? 0 : parallax.x * 16,
+            y: isMobile ? 0 : parallax.y * 16,
             willChange: 'transform',
           }}
           className="mb-8"
@@ -171,18 +190,18 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
           style={{
-            x: parallax.x * 8,
-            y: parallax.y * 8,
+            x: isMobile ? 0 : parallax.x * 8,
+            y: isMobile ? 0 : parallax.y * 8,
             willChange: 'transform',
           }}
           className="mt-12"
         >
           <Button
             onClick={handleExploreClick}
-            className="magnetic-button bg-brand-accent text-white font-bold py-4 px-10 rounded-lg text-xl hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-red-500/30 animate-glow"
+            className="magnetic-button bg-brand-accent text-white font-bold py-2 px-4 md:py-4 md:px-10 rounded-lg text-base md:text-xl hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-red-500/30 animate-glow"
             size="lg"
           >
-            <Gamepad2 className="mr-3 h-6 w-6" />
+            <Gamepad2 className="mr-2 md:mr-3 h-4 w-4 md:h-6 md:w-6" />
             Explorer la boutique
           </Button>
         </motion.div>
@@ -193,28 +212,62 @@ const Hero = () => {
 
 function HeroBgParallax() {
   const [scale, setScale] = React.useState(1);
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const [imageError, setImageError] = React.useState(false);
+  const [isMobile, setIsMobile] = React.useState(false);
+
   React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
     const handleScroll = () => {
-      const y = window.scrollY;
-      setScale(1 + Math.min(y / 1200, 0.18)); // Zoom max 1.18
+      if (!isMobile) {
+        const y = window.scrollY;
+        setScale(1 + Math.min(y / 1200, 0.18)); // Zoom max 1.18
+      }
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', checkMobile);
+    };
+  }, [isMobile]);
+
   return (
     <div className="absolute inset-0 w-full h-full z-0">
+      {/* Fallback de couleur de fond */}
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-red-900/20 to-black" />
+      
+      {/* Image principale */}
       <img
         src="/images/AssassinCreed.gif"
         alt="Fond Hero"
         className="w-full h-full object-cover"
         style={{
-          transform: `scale(${scale})`,
+          transform: isMobile ? 'scale(1)' : `scale(${scale})`,
           transition: 'transform 0.2s cubic-bezier(.4,1,.7,1)',
+          opacity: imageLoaded && !imageError ? 1 : 0,
+        }}
+        onLoad={() => setImageLoaded(true)}
+        onError={() => {
+          console.log('Image de fond non chargée, utilisation du fallback');
+          setImageError(true);
+          setImageLoaded(true);
         }}
         draggable={false}
       />
+
+      {/* Image de fallback si l'image principale échoue */}
+      {imageError && (
+        <div className="absolute inset-0 bg-gradient-to-br from-red-900/30 via-gray-900 to-black animate-pulse" />
+      )}
+      
       {/* Overlay assombrissant */}
-      <div className="absolute inset-0 bg-black/70 pointer-events-none" />
+      <div className="absolute inset-0 bg-black/50 pointer-events-none" />
     </div>
   );
 }
