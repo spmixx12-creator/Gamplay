@@ -5,62 +5,62 @@ import { useInView } from 'react-intersection-observer';
 const testimonials = [
   {
     quote: "Je suis passé de Bronze à Légende grâce à leurs gâchettes.",
-    name: "Kevin, Cotonou - Bénin",
+    name: "Kevin",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Le style, la précision... tout y est. Je recommande à 100%.",
-    name: "Yao, Porto-Novo - Bénin",
+    name: "Yao",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Enfin des accessoires qui ont du style sans faire 'sapin de Noël'. J'adore.",
-    name: "Aïcha, Parakou - Bénin",
+    name: "Aïcha",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Les CP arrivent en 5 minutes ! Service ultra rapide et fiable.",
-    name: "Moussa, Abomey - Bénin",
+    name: "Moussa",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes gants anti-transpiration ont changé ma vie de gamer mobile.",
-    name: "Fatou, Bohicon - Bénin",
+    name: "Fatou",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Prix compétitifs et qualité premium. Je ne vais plus ailleurs !",
-    name: "Kofi, Natitingou - Bénin",
+    name: "Kofi",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Support client exceptionnel. Ils m'ont aidé à choisir le bon pack CP.",
-    name: "Zara, Ouidah - Bénin",
+    name: "Zara",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes autocollants gaming sont uniques ! Tout le monde me les demande.",
-    name: "Amadou, Djougou - Bénin",
+    name: "Amadou",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Livraison express et produits de qualité. GAMPLAY est mon go-to !",
-    name: "Aissatou, Kandi - Bénin",
+    name: "Aissatou",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Enfin une boutique qui comprend les besoins des gamers africains.",
-    name: "Boubacar, Lokossa - Bénin",
+    name: "Boubacar",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes performances ont explosé depuis que j'utilise leurs accessoires.",
-    name: "Mariama, Savé - Bénin",
+    name: "Mariama",
     avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Service client 24/7, ils répondent même à 3h du mat !",
-    name: "Ibrahim, Malanville - Bénin",
+    name: "kspynel",
     avatar: "/images/Contactos.jpg",
   },
 ];
