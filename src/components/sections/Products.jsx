@@ -25,7 +25,7 @@ import './Products.css';
   {
     name: 'Autocollants Gaming',
     price: 'Pack 20pcs à 1100 FCFA ou 40pcs à 2000 FCFA',
-    description: "Personnalisez votre setup avec ces autocollants stylés pour gamers. Choisissez entre pack de 20 ou 40 autocollants.",
+    description: "Personnalisez votre setup avec ces autocollants stylés pour gamers. Pack de 20pcs-40pcs.",
     img: '/images/IMG-20250720-WA0004.jpg',
     alt: 'Autocollants de style gaming',
     slug: 'autocollants-gaming'

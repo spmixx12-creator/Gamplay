@@ -11,7 +11,7 @@ import Benefits from '@/components/sections/Benefits';
 import Testimonials from '@/components/sections/Testimonials';
 import Promo from '@/components/sections/Promo';
 import Loader from '@/components/layout/Loader';
-import CustomCursor from '@/components/ui/CustomCursor';
+// import CustomCursor from '@/components/ui/CustomCursor'; // Désactivé
 import Scene3D from '@/components/layout/Scene3D';
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar';
 import { Routes, Route } from 'react-router-dom';
@@ -56,7 +56,7 @@ function App() {
         <title>GAMPLAY | Équipe-toi. Joue. Domine.</title>
         <meta name="description" content="Le site e-commerce one-page pour les accessoires gaming mobile. Gantelets, gâchettes, et plus pour améliorer votre skill." />
       </Helmet>
-      {!isMobile && <CustomCursor />}
+      {/* Curseur personnalisé désactivé */}
       <ScrollProgressBar />
       <AnimatePresence>
         {loading && <Loader />}

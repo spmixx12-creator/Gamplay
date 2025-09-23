@@ -5,63 +5,63 @@ import { useInView } from 'react-intersection-observer';
 const testimonials = [
   {
     quote: "Je suis passé de Bronze à Légende grâce à leurs gâchettes.",
-    name: "Kevin, Bénin",
-    avatar: "Man with glasses smiling, close up shot",
+    name: "Kevin, Cotonou - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Le style, la précision... tout y est. Je recommande à 100%.",
-    name: "Yao, Togo",
-    avatar: "Young african man with a confident look, gaming setup in background",
+    name: "Yao, Porto-Novo - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Enfin des accessoires qui ont du style sans faire 'sapin de Noël'. J'adore.",
-    name: "Aïcha, Côte d'Ivoire",
-    avatar: "Woman with curly hair smiling, wearing headphones",
+    name: "Aïcha, Parakou - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Les CP arrivent en 5 minutes ! Service ultra rapide et fiable.",
-    name: "Moussa, Mali",
-    avatar: "Young man with gaming headset, focused expression",
+    name: "Moussa, Abomey - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes gants anti-transpiration ont changé ma vie de gamer mobile.",
-    name: "Fatou, Sénégal",
-    avatar: "Woman with natural hair, confident gaming pose",
+    name: "Fatou, Bohicon - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Prix compétitifs et qualité premium. Je ne vais plus ailleurs !",
-    name: "Kofi, Ghana",
-    avatar: "Man with beard, serious gaming expression",
+    name: "Kofi, Natitingou - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Support client exceptionnel. Ils m'ont aidé à choisir le bon pack CP.",
-    name: "Zara, Nigeria",
-    avatar: "Woman with braids, smiling with phone",
+    name: "Zara, Ouidah - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes autocollants gaming sont uniques ! Tout le monde me les demande.",
-    name: "Amadou, Burkina Faso",
-    avatar: "Young man with stylish haircut, gaming setup",
+    name: "Amadou, Djougou - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Livraison express et produits de qualité. GAMPLAY est mon go-to !",
-    name: "Aissatou, Guinée",
-    avatar: "Woman with headscarf, gaming on mobile",
+    name: "Aissatou, Kandi - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Enfin une boutique qui comprend les besoins des gamers africains.",
-    name: "Boubacar, Niger",
-    avatar: "Man with traditional cap, modern gaming setup",
+    name: "Boubacar, Lokossa - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Mes performances ont explosé depuis que j'utilise leurs accessoires.",
-    name: "Mariama, Sierra Leone",
-    avatar: "Woman with natural curls, competitive gaming pose",
+    name: "Mariama, Savé - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
   {
     quote: "Service client 24/7, ils répondent même à 3h du mat !",
-    name: "Ibrahim, Tchad",
-    avatar: "Young man with gaming glasses, night gaming session",
+    name: "Ibrahim, Malanville - Bénin",
+    avatar: "/images/Contactos.jpg",
   },
 ];
 
@@ -111,7 +111,11 @@ const Testimonials = () => {
                 <img 
                   className="w-14 h-14 rounded-full object-cover mr-4 border-2 border-brand-accent"
                   alt={`Avatar de ${testimonials[index].name}`}
-                 src="https://images.unsplash.com/photo-1649399045831-40bfde3ef21d" />
+                  src="/images/Contactos.jpg"
+                  onError={(e) => {
+                    e.target.src = "/images/Contactos.jpeg";
+                  }}
+                />
                 <span className="font-semibold text-lg text-gray-300">– {testimonials[index].name}</span>
               </div>
             </motion.div>
